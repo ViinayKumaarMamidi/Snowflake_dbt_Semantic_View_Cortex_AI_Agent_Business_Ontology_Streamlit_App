@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Tableau compatibility notice:
+- Generated TDS schema version 18.1 is validated against Tableau Desktop 2025.2
+- Connection customization schema version 1 enables CAP_* settings to take effect.
+- Update these versions if your Tableau client requires a different schema.-->
+<!--Dimensions and measures with duplicated names [CREATED_AT, DBT_SCD_ID, DBT_UPDATED_AT, DBT_VALID_FROM, DBT_VALID_TO, HOST_ID, HOST_NAME, ID, IS_SUPERHOST, LISTING_ID, LISTING_NAME, MINIMUM_NIGHTS, NAME, PRICE, REVIEWER_NAME, REVIEW_DATE, REVIEW_ID, REVIEW_SENTIMENT, REVIEW_TEXT, ROOM_TYPE, UPDATED_AT] are not shown in the TDS file-->
+<datasource xmlns:user="http://www.tableausoftware.com/xml/user" formatted-name="federated.d11fc6c936244ad8b13b3b1dff" inline="true" version="18.1">
+  <document-format-change-manifest>
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy/>
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType/>
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel/>
+  </document-format-change-manifest>
+  <connection class="federated">
+    <named-connections>
+      <named-connection caption="ntffgxf-dmc00725.snowflakecomputing.com" name="snowflake.1f21fc72ef944d09862a50b292">
+        <connection authentication="Username Password" class="snowflake" dbname="AIRBNB" odbc-connect-string-extras="" one-time-sql="" schema="DEV" server="ntffgxf-dmc00725.snowflakecomputing.com" service="ACCOUNTADMIN" username="" warehouse="COMPUTE_WH">
+          <connection-customization class="snowflake" enabled="true" version="1">
+            <vendor name="snowflake"/>
+            <driver name="snowflake"/>
+            <customizations>
+              <customization name="CAP_ODBC_METADATA_SUPPRESS_EXECUTED_QUERY" value="yes"/>
+              <customization name="CAP_ODBC_METADATA_SUPPRESS_PREPARED_QUERY" value="yes"/>
+              <customization name="CAP_ODBC_METADATA_SUPPRESS_SELECT_STAR" value="yes"/>
+              <customization name="CAP_ODBC_METADATA_SUPPRESS_SQLCOLUMNS_API" value="no"/>
+              <customization name="CAP_ESCAPE_UNDERSCORE_IN_NAMES" value="no"/>
+              <customization name="CAP_DISABLE_ESCAPE_UNDERSCORE_IN_CATALOG" value="yes"/>
+              <customization name="CAP_CREATE_TEMP_TABLES" value="no"/>
+              <customization name="CAP_SELECT_INTO" value="no"/>
+              <customization name="CAP_SELECT_TOP_INTO" value="no"/>
+              <customization name="CAP_QUERY_ALLOW_PARTIAL_AGGREGATION" value="no"/>
+            </customizations>
+          </connection-customization>
+        </connection>
+      </named-connection>
+    </named-connections>
+    <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection="snowflake.1f21fc72ef944d09862a50b292" name="AIRBNB_SEMANTIC_VIEW" table="[AIRBNB].[DEV].[AIRBNB_SEMANTIC_VIEW]" type="table"/>
+    <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection="snowflake.1f21fc72ef944d09862a50b292" name="AIRBNB_SEMANTIC_VIEW" table="[AIRBNB].[DEV].[AIRBNB_SEMANTIC_VIEW]" type="table"/>
+    <metadata-records>
+      <metadata-record class="column">
+        <remote-name>HOST_COUNT</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[HOST_COUNT]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>HOST_COUNT</remote-alias>
+        <ordinal>1</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>18</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>SUPERHOST_COUNT</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[SUPERHOST_COUNT]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>SUPERHOST_COUNT</remote-alias>
+        <ordinal>2</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>18</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>AVG_PRICE</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[AVG_PRICE]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>AVG_PRICE</remote-alias>
+        <ordinal>3</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Min</aggregation>
+        <precision>28</precision>
+        <scale>8</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>LISTING_COUNT</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[LISTING_COUNT]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>LISTING_COUNT</remote-alias>
+        <ordinal>4</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>18</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>TOTAL_PRICE</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[TOTAL_PRICE]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>TOTAL_PRICE</remote-alias>
+        <ordinal>5</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Min</aggregation>
+        <precision>22</precision>
+        <scale>2</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>HOST_IS_SUPERHOST</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[HOST_IS_SUPERHOST]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>HOST_IS_SUPERHOST</remote-alias>
+        <ordinal>6</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <width>16777216</width>
+        <collation flag="0" name="binary"/>
+        <attributes>
+          <attribute datatype="string" name="TypeIsVarchar">"true"</attribute>
+        </attributes>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>NEGATIVE_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[NEGATIVE_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>NEGATIVE_REVIEWS</remote-alias>
+        <ordinal>7</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>13</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>NEUTRAL_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[NEUTRAL_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>NEUTRAL_REVIEWS</remote-alias>
+        <ordinal>8</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>13</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>POSITIVE_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[POSITIVE_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>POSITIVE_REVIEWS</remote-alias>
+        <ordinal>9</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>13</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>TOTAL_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[TOTAL_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>TOTAL_REVIEWS</remote-alias>
+        <ordinal>10</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>18</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>FULLMOON_TABLE_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[FULLMOON_TABLE_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>FULLMOON_TABLE_REVIEWS</remote-alias>
+        <ordinal>11</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>18</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>FULL_MOON_REVIEWS</remote-name>
+        <remote-type>131</remote-type>
+        <local-name>[FULL_MOON_REVIEWS]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>FULL_MOON_REVIEWS</remote-alias>
+        <ordinal>12</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Min</aggregation>
+        <precision>13</precision>
+        <scale>0</scale>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>IS_FULL_MOON</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[IS_FULL_MOON]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>IS_FULL_MOON</remote-alias>
+        <ordinal>13</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <width>13</width>
+        <collation flag="0" name="binary"/>
+        <attributes>
+          <attribute datatype="string" name="TypeIsVarchar">"true"</attribute>
+        </attributes>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>LISTING_URL</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[LISTING_URL]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>LISTING_URL</remote-alias>
+        <ordinal>14</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <width>16777216</width>
+        <collation flag="0" name="binary"/>
+        <attributes>
+          <attribute datatype="string" name="TypeIsVarchar">"true"</attribute>
+        </attributes>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>FULL_MOON_DATE</remote-name>
+        <remote-type>7</remote-type>
+        <local-name>[FULL_MOON_DATE]</local-name>
+        <parent-name>[AIRBNB_SEMANTIC_VIEW]</parent-name>
+        <remote-alias>FULL_MOON_DATE</remote-alias>
+        <ordinal>15</ordinal>
+        <local-type>date</local-type>
+        <aggregation>Year</aggregation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+      </metadata-record>
+    </metadata-records>
+  </connection>
+  <aliases enabled="yes"/>
+  <column aggregation="Min" caption="Host Count_4f03fea606314f268be1" datatype="integer" hidden="true" name="[HOST_COUNT]" role="measure" type="quantitative"/>
+  <column caption="Host Count" datatype="integer" name="[Calculation_0a4cc6feb73d4a02910e]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [HOST_COUNT])"/>
+  </column>
+  <column aggregation="Min" caption="Superhost Count_d1fa75ae5bcc4e1da694" datatype="integer" hidden="true" name="[SUPERHOST_COUNT]" role="measure" type="quantitative"/>
+  <column caption="Superhost Count" datatype="integer" name="[Calculation_85f2d7840c454d828844]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [SUPERHOST_COUNT])"/>
+  </column>
+  <column aggregation="Min" caption="Avg Price_6227a7e467dc44a08df0" datatype="real" hidden="true" name="[AVG_PRICE]" role="measure" type="quantitative"/>
+  <column caption="Avg Price" datatype="real" name="[Calculation_df6ede84ab9f4dd0864d]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_REAL(&quot;AGG(%1)&quot;, [AVG_PRICE])"/>
+  </column>
+  <column aggregation="Min" caption="Listing Count_31744adcccbd4cd4bb36" datatype="integer" hidden="true" name="[LISTING_COUNT]" role="measure" type="quantitative"/>
+  <column caption="Listing Count" datatype="integer" name="[Calculation_0418adf23f4b4b5abff5]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [LISTING_COUNT])"/>
+  </column>
+  <column aggregation="Min" caption="Total Price_ae28f1bd77384d64ac73" datatype="real" hidden="true" name="[TOTAL_PRICE]" role="measure" type="quantitative"/>
+  <column caption="Total Price" datatype="real" name="[Calculation_52c94b646aee40a1bb76]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_REAL(&quot;AGG(%1)&quot;, [TOTAL_PRICE])"/>
+  </column>
+  <column caption="Host Is Superhost" datatype="string" name="[HOST_IS_SUPERHOST]" role="dimension" type="nominal"/>
+  <column aggregation="Min" caption="Negative Reviews_784ae240b7c848a7a9d2" datatype="integer" hidden="true" name="[NEGATIVE_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Negative Reviews" datatype="integer" name="[Calculation_fe46b03493b24ef4ba54]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [NEGATIVE_REVIEWS])"/>
+  </column>
+  <column aggregation="Min" caption="Neutral Reviews_b467b9b3508e4f8d99a9" datatype="integer" hidden="true" name="[NEUTRAL_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Neutral Reviews" datatype="integer" name="[Calculation_0c89cc280baf44fbadc4]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [NEUTRAL_REVIEWS])"/>
+  </column>
+  <column aggregation="Min" caption="Positive Reviews_cdaac0f97ae7465d87b6" datatype="integer" hidden="true" name="[POSITIVE_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Positive Reviews" datatype="integer" name="[Calculation_d68f5c784a14481f89dc]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [POSITIVE_REVIEWS])"/>
+  </column>
+  <column aggregation="Min" caption="Total Reviews_9729b0e949734c89ad0d" datatype="integer" hidden="true" name="[TOTAL_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Total Reviews" datatype="integer" name="[Calculation_40388a7dd52e4c24b254]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [TOTAL_REVIEWS])"/>
+  </column>
+  <column aggregation="Min" caption="Fullmoon Table Reviews_25aca5ca709b4e66ab45" datatype="integer" hidden="true" name="[FULLMOON_TABLE_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Fullmoon Table Reviews" datatype="integer" name="[Calculation_284d26d124bd4d039d32]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [FULLMOON_TABLE_REVIEWS])"/>
+  </column>
+  <column aggregation="Min" caption="Full Moon Reviews_27451f5c23344bb0aa17" datatype="integer" hidden="true" name="[FULL_MOON_REVIEWS]" role="measure" type="quantitative"/>
+  <column caption="Full Moon Reviews" datatype="integer" name="[Calculation_e4184d5099b744fa9415]" role="measure" type="quantitative">
+    <calculation class="tableau" formula="RAWSQLAGG_INT(&quot;AGG(%1)&quot;, [FULL_MOON_REVIEWS])"/>
+  </column>
+  <column caption="Is Full Moon" datatype="string" name="[IS_FULL_MOON]" role="dimension" type="nominal"/>
+  <column caption="Listing Url" datatype="string" name="[LISTING_URL]" role="dimension" type="nominal"/>
+  <column caption="Full Moon Date" datatype="date" name="[FULL_MOON_DATE]" role="dimension" type="ordinal"/>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Dim Hosts Cleansed">
+    <folder-item name="[HOST_COUNT]" type="field"/>
+    <folder-item name="[Calculation_0a4cc6feb73d4a02910e]" type="field"/>
+    <folder-item name="[SUPERHOST_COUNT]" type="field"/>
+    <folder-item name="[Calculation_85f2d7840c454d828844]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Dim Listings Cleansed">
+    <folder-item name="[AVG_PRICE]" type="field"/>
+    <folder-item name="[Calculation_df6ede84ab9f4dd0864d]" type="field"/>
+    <folder-item name="[LISTING_COUNT]" type="field"/>
+    <folder-item name="[Calculation_0418adf23f4b4b5abff5]" type="field"/>
+    <folder-item name="[TOTAL_PRICE]" type="field"/>
+    <folder-item name="[Calculation_52c94b646aee40a1bb76]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Dim Listings W Hosts">
+    <folder-item name="[HOST_IS_SUPERHOST]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Fct Reviews">
+    <folder-item name="[NEGATIVE_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_fe46b03493b24ef4ba54]" type="field"/>
+    <folder-item name="[NEUTRAL_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_0c89cc280baf44fbadc4]" type="field"/>
+    <folder-item name="[POSITIVE_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_d68f5c784a14481f89dc]" type="field"/>
+    <folder-item name="[TOTAL_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_40388a7dd52e4c24b254]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Mart Fullmoon Reviews">
+    <folder-item name="[FULLMOON_TABLE_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_284d26d124bd4d039d32]" type="field"/>
+    <folder-item name="[FULL_MOON_REVIEWS]" type="field"/>
+    <folder-item name="[Calculation_e4184d5099b744fa9415]" type="field"/>
+    <folder-item name="[IS_FULL_MOON]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Scd Raw Listings">
+    <folder-item name="[LISTING_URL]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.false...folder name="Seed Full Moon Dates">
+    <folder-item name="[FULL_MOON_DATE]" type="field"/>
+  </_.fcp.SchemaViewerObjectModel.false...folder>
+  <_.fcp.SchemaViewerObjectModel.true...folders-common>
+    <folder name="Dim Hosts Cleansed">
+      <folder-item name="[HOST_COUNT]" type="field"/>
+      <folder-item name="[Calculation_0a4cc6feb73d4a02910e]" type="field"/>
+      <folder-item name="[SUPERHOST_COUNT]" type="field"/>
+      <folder-item name="[Calculation_85f2d7840c454d828844]" type="field"/>
+    </folder>
+    <folder name="Dim Listings Cleansed">
+      <folder-item name="[AVG_PRICE]" type="field"/>
+      <folder-item name="[Calculation_df6ede84ab9f4dd0864d]" type="field"/>
+      <folder-item name="[LISTING_COUNT]" type="field"/>
+      <folder-item name="[Calculation_0418adf23f4b4b5abff5]" type="field"/>
+      <folder-item name="[TOTAL_PRICE]" type="field"/>
+      <folder-item name="[Calculation_52c94b646aee40a1bb76]" type="field"/>
+    </folder>
+    <folder name="Dim Listings W Hosts">
+      <folder-item name="[HOST_IS_SUPERHOST]" type="field"/>
+    </folder>
+    <folder name="Fct Reviews">
+      <folder-item name="[NEGATIVE_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_fe46b03493b24ef4ba54]" type="field"/>
+      <folder-item name="[NEUTRAL_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_0c89cc280baf44fbadc4]" type="field"/>
+      <folder-item name="[POSITIVE_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_d68f5c784a14481f89dc]" type="field"/>
+      <folder-item name="[TOTAL_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_40388a7dd52e4c24b254]" type="field"/>
+    </folder>
+    <folder name="Mart Fullmoon Reviews">
+      <folder-item name="[FULLMOON_TABLE_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_284d26d124bd4d039d32]" type="field"/>
+      <folder-item name="[FULL_MOON_REVIEWS]" type="field"/>
+      <folder-item name="[Calculation_e4184d5099b744fa9415]" type="field"/>
+      <folder-item name="[IS_FULL_MOON]" type="field"/>
+    </folder>
+    <folder name="Scd Raw Listings">
+      <folder-item name="[LISTING_URL]" type="field"/>
+    </folder>
+    <folder name="Seed Full Moon Dates">
+      <folder-item name="[FULL_MOON_DATE]" type="field"/>
+    </folder>
+  </_.fcp.SchemaViewerObjectModel.true...folders-common>
+  <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="false"/>
+  <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    <objects>
+      <object caption="AIRBNB_SEMANTIC_VIEW" id="SV (AIRBNB_SEMANTIC_VIEW)_C400608E575140CDA73355D2627112BF">
+        <properties context="">
+          <relation connection="snowflake.1f21fc72ef944d09862a50b292" name="AIRBNB_SEMANTIC_VIEW" table="[AIRBNB].[DEV].[AIRBNB_SEMANTIC_VIEW]" type="table"/>
+        </properties>
+      </object>
+    </objects>
+  </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+</datasource>

@@ -1,0 +1,402 @@
+@prefix abo: <https://example.org/airbnb/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/airbnb/ontology> a owl:Ontology ;
+    rdfs:label "Airbnb Business Ontology" ;
+    dcterms:source "AIRBNB.DEV.AIRBNB_SEMANTIC_VIEW" ;
+    rdfs:comment "Business ontology derived from the Snowflake semantic view AIRBNB.DEV.AIRBNB_SEMANTIC_VIEW" .
+
+abo:createdAt a owl:DatatypeProperty ;
+    rdfs:label "createdAt" ;
+    rdfs:comment "Record creation time (column CREATED_AT)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:dateTime .
+
+abo:formula a owl:AnnotationProperty .
+
+abo:fullMoonDate a owl:DatatypeProperty ;
+    rdfs:label "fullMoonDate" ;
+    rdfs:comment "Date of the full moon (column FULL_MOON_DATE)" ;
+    rdfs:domain abo:FullMoonDate ;
+    rdfs:range xsd:date .
+
+abo:hasMoonPhase a owl:ObjectProperty ;
+    rdfs:label "hasMoonPhase" ;
+    rdfs:comment "'full moon' / 'not full moon' (column IS_FULL_MOON)" ;
+    rdfs:domain abo:FullMoonReview ;
+    rdfs:range abo:MoonPhase .
+
+abo:hasRoomType a owl:ObjectProperty ;
+    rdfs:label "hasRoomType" ;
+    rdfs:comment "Entire home/apt, Private room, Shared room, Hotel room (column ROOM_TYPE)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range abo:RoomType .
+
+abo:hasSentiment a owl:ObjectProperty ;
+    rdfs:label "hasSentiment" ;
+    rdfs:comment "positive / neutral / negative (column REVIEW_SENTIMENT)" ;
+    rdfs:domain abo:Review ;
+    rdfs:range abo:Sentiment .
+
+abo:hostId a owl:DatatypeProperty ;
+    rdfs:label "hostId" ;
+    rdfs:comment "Unique host identifier (column HOST_ID)" ;
+    rdfs:domain abo:Host ;
+    rdfs:range xsd:integer .
+
+abo:hostIsSuperhost a owl:DatatypeProperty ;
+    rdfs:label "hostIsSuperhost" ;
+    rdfs:comment "Superhost flag of the owning host (column HOST_IS_SUPERHOST)" ;
+    rdfs:domain abo:ListingWithHost ;
+    rdfs:range xsd:boolean .
+
+abo:hostName a owl:DatatypeProperty ;
+    rdfs:label "hostName" ;
+    rdfs:comment "Host display name (column HOST_NAME)" ;
+    rdfs:domain abo:Host ;
+    rdfs:range xsd:string .
+
+abo:isHostedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "isHostedBy" ;
+    rdfs:comment "A listing is offered by exactly one host. Cardinality many-to-one; key HOST_ID; modelled as a join in the semantic view." ;
+    rdfs:domain abo:Listing ;
+    rdfs:range abo:Host .
+
+abo:isReviewOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "isReviewOf" ;
+    rdfs:comment "A review is written about exactly one listing. Cardinality many-to-one; key LISTING_ID; modelled as a join in the semantic view." ;
+    rdfs:domain abo:Review ;
+    rdfs:range abo:Listing .
+
+abo:isSuperhost a owl:DatatypeProperty ;
+    rdfs:label "isSuperhost" ;
+    rdfs:comment "'t' = Superhost, 'f' = regular host (column IS_SUPERHOST)" ;
+    rdfs:domain abo:Host ;
+    rdfs:range xsd:boolean .
+
+abo:isVersionOfHost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "isVersionOfHost" ;
+    rdfs:comment "A history row is a version of a host. Cardinality many-to-one; key ID = HOST_ID; logical only." ;
+    rdfs:domain abo:HostVersion ;
+    rdfs:range abo:Host .
+
+abo:isVersionOfListing a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "isVersionOfListing" ;
+    rdfs:comment "A history row is a version of a listing. Cardinality many-to-one; key ID = LISTING_ID; logical only." ;
+    rdfs:domain abo:ListingVersion ;
+    rdfs:range abo:Listing .
+
+abo:listingId a owl:DatatypeProperty ;
+    rdfs:label "listingId" ;
+    rdfs:comment "Unique listing identifier (column LISTING_ID)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:integer .
+
+abo:listingName a owl:DatatypeProperty ;
+    rdfs:label "listingName" ;
+    rdfs:comment "Listing title (column LISTING_NAME)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:string .
+
+abo:listingUrl a owl:DatatypeProperty ;
+    rdfs:label "listingUrl" ;
+    rdfs:comment "Public Airbnb URL (column LISTING_URL)" ;
+    rdfs:domain abo:ListingVersion ;
+    rdfs:range xsd:string .
+
+abo:measures a owl:ObjectProperty ;
+    rdfs:range owl:Class .
+
+abo:metric_AveragePrice a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Average Price" ;
+    skos:definition "Average nightly price" ;
+    abo:formula "AVG(PRICE)" ;
+    abo:measures abo:Listing .
+
+abo:metric_FullMoonReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Full Moon Reviews" ;
+    skos:definition "Reviews written the day after a full moon" ;
+    abo:formula "COUNT_IF(IS_FULL_MOON = 'full moon')" ;
+    abo:measures abo:FullMoonReview .
+
+abo:metric_FullMoonTableReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Full Moon Table Reviews" ;
+    skos:definition "Reviews in the moon-phase mart" ;
+    abo:formula "COUNT(REVIEW_ID)" ;
+    abo:measures abo:FullMoonReview .
+
+abo:metric_HostCount a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Host Count" ;
+    skos:definition "Number of distinct hosts" ;
+    abo:formula "COUNT(DISTINCT HOST_ID)" ;
+    abo:measures abo:Host .
+
+abo:metric_ListingCount a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Listing Count" ;
+    skos:definition "Number of distinct listings" ;
+    abo:formula "COUNT(DISTINCT LISTING_ID)" ;
+    abo:measures abo:Listing .
+
+abo:metric_NegativeReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Negative Reviews" ;
+    skos:definition "Reviews with negative sentiment" ;
+    abo:formula "COUNT_IF(REVIEW_SENTIMENT = 'negative')" ;
+    abo:measures abo:Review .
+
+abo:metric_NeutralReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Neutral Reviews" ;
+    skos:definition "Reviews with neutral sentiment" ;
+    abo:formula "COUNT_IF(REVIEW_SENTIMENT = 'neutral')" ;
+    abo:measures abo:Review .
+
+abo:metric_PositiveReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Positive Reviews" ;
+    skos:definition "Reviews with positive sentiment" ;
+    abo:formula "COUNT_IF(REVIEW_SENTIMENT = 'positive')" ;
+    abo:measures abo:Review .
+
+abo:metric_SuperhostCount a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Superhost Count" ;
+    skos:definition "Hosts with Superhost status" ;
+    abo:formula "COUNT(DISTINCT CASE WHEN IS_SUPERHOST = 't' THEN HOST_ID END)" ;
+    abo:measures abo:Host .
+
+abo:metric_TotalPrice a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Total Price" ;
+    skos:definition "Sum of nightly prices (supply value)" ;
+    abo:formula "SUM(PRICE)" ;
+    abo:measures abo:Listing .
+
+abo:metric_TotalReviews a owl:NamedIndividual,
+        abo:Metric ;
+    rdfs:label "Total Reviews" ;
+    skos:definition "Number of reviews" ;
+    abo:formula "COUNT(REVIEW_ID)" ;
+    abo:measures abo:Review .
+
+abo:minimumNights a owl:DatatypeProperty ;
+    rdfs:label "minimumNights" ;
+    rdfs:comment "Minimum stay, 1 to 1,124 nights (column MINIMUM_NIGHTS)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:integer .
+
+abo:occursAfterFullMoon a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "occursAfterFullMoon" ;
+    rdfs:comment "Derives the moon-phase flag (logical, not a join in the view). Cardinality many-to-one; key REVIEW_DATE = FULL_MOON_DATE + 1 day; logical only." ;
+    rdfs:domain abo:FullMoonReview ;
+    rdfs:range abo:FullMoonDate .
+
+abo:price a owl:DatatypeProperty ;
+    rdfs:label "price" ;
+    rdfs:comment "Nightly price in USD, 0 to 8,000 (column PRICE)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:decimal .
+
+abo:reviewDate a owl:DatatypeProperty ;
+    rdfs:label "reviewDate" ;
+    rdfs:comment "When the review was written (2009-06-20 to 2026-12-05) (column REVIEW_DATE)" ;
+    rdfs:domain abo:Review ;
+    rdfs:range xsd:dateTime .
+
+abo:reviewId a owl:DatatypeProperty ;
+    rdfs:label "reviewId" ;
+    rdfs:comment "Unique review identifier (column REVIEW_ID)" ;
+    rdfs:domain abo:Review ;
+    rdfs:range xsd:string .
+
+abo:reviewText a owl:DatatypeProperty ;
+    rdfs:label "reviewText" ;
+    rdfs:comment "Free-text review comments (column REVIEW_TEXT)" ;
+    rdfs:domain abo:Review ;
+    rdfs:range xsd:string .
+
+abo:reviewerName a owl:DatatypeProperty ;
+    rdfs:label "reviewerName" ;
+    rdfs:comment "Guest first name (column REVIEWER_NAME)" ;
+    rdfs:domain abo:Review ;
+    rdfs:range xsd:string .
+
+abo:rule_01 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "Price is a nightly rate in USD; listings with price 0 exist and should be reviewed before averaging." .
+
+abo:rule_02 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "Superhost flag is stored as 't' / 'f' and should be presented as Yes / No." .
+
+abo:rule_03 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "History tables (SCD Type 2): the current version of a record has DBT_VALID_TO IS NULL." .
+
+abo:rule_04 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "History tables must not be joined to reviews for counting; they hold one row per version and would double-count." .
+
+abo:rule_05 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "A 'full moon' review is one written on the day after a full-moon date." .
+
+abo:rule_06 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "Every review references an existing listing and every listing references an existing host (0 orphans verified)." .
+
+abo:rule_07 a owl:NamedIndividual,
+        abo:BusinessRule ;
+    skos:definition "Review sentiment is derived from review text; values are positive, neutral, negative." .
+
+abo:updatedAt a owl:DatatypeProperty ;
+    rdfs:label "updatedAt" ;
+    rdfs:comment "Last update time (column UPDATED_AT)" ;
+    rdfs:domain abo:Listing ;
+    rdfs:range xsd:dateTime .
+
+abo:validFrom a owl:DatatypeProperty ;
+    rdfs:label "validFrom" ;
+    rdfs:comment "Version valid from (column DBT_VALID_FROM)" ;
+    rdfs:domain abo:HostVersion,
+        abo:ListingVersion ;
+    rdfs:range xsd:dateTime .
+
+abo:validTo a owl:DatatypeProperty ;
+    rdfs:label "validTo" ;
+    rdfs:comment "Version valid to (NULL = current) (column DBT_VALID_TO)" ;
+    rdfs:domain abo:HostVersion,
+        abo:ListingVersion ;
+    rdfs:range xsd:dateTime .
+
+abo:ListingWithHost a owl:Class ;
+    rdfs:label "Listing with Host" ;
+    dcterms:source "AIRBNB.DEV.DIM_LISTINGS_W_HOSTS" ;
+    rdfs:subClassOf abo:Listing ;
+    skos:altLabel "listing-host profile" ;
+    skos:definition "A Listing pre-joined with its Host's name and Superhost status, for fast reporting." .
+
+abo:MoonPhase_FullMoon a owl:NamedIndividual,
+        abo:MoonPhase ;
+    rdfs:label "full moon" .
+
+abo:MoonPhase_NotFullMoon a owl:NamedIndividual,
+        abo:MoonPhase ;
+    rdfs:label "not full moon" .
+
+abo:RoomType_EntireHomeApt a owl:NamedIndividual,
+        abo:RoomType ;
+    rdfs:label "Entire home/apt" .
+
+abo:RoomType_HotelRoom a owl:NamedIndividual,
+        abo:RoomType ;
+    rdfs:label "Hotel room" .
+
+abo:RoomType_PrivateRoom a owl:NamedIndividual,
+        abo:RoomType ;
+    rdfs:label "Private room" .
+
+abo:RoomType_SharedRoom a owl:NamedIndividual,
+        abo:RoomType ;
+    rdfs:label "Shared room" .
+
+abo:Sentiment_Negative a owl:NamedIndividual,
+        abo:Sentiment ;
+    rdfs:label "negative" .
+
+abo:Sentiment_Neutral a owl:NamedIndividual,
+        abo:Sentiment ;
+    rdfs:label "neutral" .
+
+abo:Sentiment_Positive a owl:NamedIndividual,
+        abo:Sentiment ;
+    rdfs:label "positive" .
+
+abo:FullMoonDate a owl:Class ;
+    rdfs:label "Full Moon Date" ;
+    dcterms:source "AIRBNB.DEV.SEED_FULL_MOON_DATES" ;
+    skos:altLabel "lunar calendar" ;
+    skos:definition "A calendar date on which a full moon occurred." .
+
+abo:HostVersion a owl:Class ;
+    rdfs:label "Host History" ;
+    dcterms:source "AIRBNB.DEV.SCD_RAW_HOSTS" ;
+    skos:altLabel "host snapshot",
+        "host version" ;
+    skos:definition "One historical version of a host, captured by a dbt snapshot." .
+
+abo:MoonPhase a owl:Class ;
+    rdfs:label "MoonPhase" ;
+    owl:oneOf ( abo:MoonPhase_FullMoon abo:MoonPhase_NotFullMoon ) ;
+    skos:definition "Moon phase on the day before the review" .
+
+abo:FullMoonReview a owl:Class ;
+    rdfs:label "Full Moon Review" ;
+    dcterms:source "AIRBNB.DEV.MART_FULLMOON_REVIEWS" ;
+    rdfs:subClassOf abo:Review ;
+    skos:altLabel "moon-phase review" ;
+    skos:definition "A Review enriched with whether it was written the day after a full moon." .
+
+abo:ListingVersion a owl:Class ;
+    rdfs:label "Listing History" ;
+    dcterms:source "AIRBNB.DEV.SCD_RAW_LISTINGS" ;
+    skos:altLabel "listing snapshot",
+        "listing version" ;
+    skos:definition "One historical version of a listing, captured by a dbt snapshot." .
+
+abo:Sentiment a owl:Class ;
+    rdfs:label "Sentiment" ;
+    owl:oneOf ( abo:Sentiment_Positive abo:Sentiment_Neutral abo:Sentiment_Negative ) ;
+    skos:definition "Review sentiment" .
+
+abo:RoomType a owl:Class ;
+    rdfs:label "RoomType" ;
+    owl:oneOf ( abo:RoomType_EntireHomeApt abo:RoomType_PrivateRoom abo:RoomType_SharedRoom abo:RoomType_HotelRoom ) ;
+    skos:definition "Type of accommodation" .
+
+abo:BusinessRule a owl:Class ;
+    rdfs:label "Business Rule" .
+
+abo:Host a owl:Class ;
+    rdfs:label "Host" ;
+    dcterms:source "AIRBNB.DEV.DIM_HOSTS_CLEANSED" ;
+    skos:altLabel "landlord",
+        "owner",
+        "provider" ;
+    skos:definition "A person or company that offers one or more listings." .
+
+abo:Metric a owl:Class ;
+    rdfs:label "Metric" .
+
+abo:Review a owl:Class ;
+    rdfs:label "Review" ;
+    dcterms:source "AIRBNB.DEV.FCT_REVIEWS" ;
+    skos:altLabel "feedback",
+        "guest review",
+        "rating comment" ;
+    skos:definition "A guest's written review of a listing, with an AI-derived sentiment." .
+
+abo:Listing a owl:Class ;
+    rdfs:label "Listing" ;
+    dcterms:source "AIRBNB.DEV.DIM_LISTINGS_CLEANSED" ;
+    skos:altLabel "accommodation",
+        "property",
+        "rental",
+        "unit" ;
+    skos:definition "A property offered for rent on Airbnb (Berlin dataset), cleansed of invalid values." .
+

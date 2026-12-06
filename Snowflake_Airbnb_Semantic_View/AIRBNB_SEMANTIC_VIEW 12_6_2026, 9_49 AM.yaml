@@ -1,0 +1,418 @@
+name: AIRBNB_SEMANTIC_VIEW
+description: "Airbnb analytics: reviews, sentiment, full-moon effect, listings, hosts and their SCD history."
+execute_as: OWNER
+tables:
+  - name: DIM_HOSTS_CLEANSED
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: DIM_HOSTS_CLEANSED
+    primary_key:
+      columns:
+        - HOST_ID
+    dimensions:
+      - name: HOST_ID
+        expr: HOST_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: HOST_NAME
+        expr: HOST_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: IS_SUPERHOST
+        description: "Superhost flag: 't' = true, 'f' = false"
+        expr: IS_SUPERHOST
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - t
+          - f
+    metrics:
+      - name: HOST_COUNT
+        expr: COUNT(DISTINCT HOST_ID)
+        access_modifier: public_access
+      - name: SUPERHOST_COUNT
+        expr: COUNT(DISTINCT CASE WHEN IS_SUPERHOST = 't' THEN HOST_ID END)
+        access_modifier: public_access
+    time_dimensions:
+      - name: CREATED_AT
+        expr: CREATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: UPDATED_AT
+        expr: UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: DIM_LISTINGS_CLEANSED
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: DIM_LISTINGS_CLEANSED
+    primary_key:
+      columns:
+        - LISTING_ID
+    dimensions:
+      - name: HOST_ID
+        expr: HOST_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: LISTING_ID
+        expr: LISTING_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: LISTING_NAME
+        expr: LISTING_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: MINIMUM_NIGHTS
+        expr: MINIMUM_NIGHTS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: ROOM_TYPE
+        expr: ROOM_TYPE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    facts:
+      - name: PRICE
+        expr: PRICE
+        data_type: "NUMBER(10,2)"
+        access_modifier: public_access
+    metrics:
+      - name: AVG_PRICE
+        description: Average nightly listing price
+        expr: AVG(PRICE)
+        access_modifier: public_access
+      - name: LISTING_COUNT
+        expr: COUNT(DISTINCT LISTING_ID)
+        access_modifier: public_access
+      - name: TOTAL_PRICE
+        expr: SUM(PRICE)
+        access_modifier: public_access
+    time_dimensions:
+      - name: CREATED_AT
+        expr: CREATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: UPDATED_AT
+        expr: UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: DIM_LISTINGS_W_HOSTS
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: DIM_LISTINGS_W_HOSTS
+    primary_key:
+      columns:
+        - LISTING_ID
+    dimensions:
+      - name: HOST_ID
+        expr: HOST_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: HOST_IS_SUPERHOST
+        expr: HOST_IS_SUPERHOST
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: HOST_NAME
+        expr: HOST_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: LISTING_ID
+        expr: LISTING_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: LISTING_NAME
+        expr: LISTING_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: MINIMUM_NIGHTS
+        expr: MINIMUM_NIGHTS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: ROOM_TYPE
+        expr: ROOM_TYPE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    facts:
+      - name: PRICE
+        expr: PRICE
+        data_type: "NUMBER(10,2)"
+        access_modifier: public_access
+    time_dimensions:
+      - name: CREATED_AT
+        expr: CREATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: UPDATED_AT
+        expr: UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: FCT_REVIEWS
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: FCT_REVIEWS
+    primary_key:
+      columns:
+        - REVIEW_ID
+    dimensions:
+      - name: LISTING_ID
+        expr: LISTING_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: REVIEWER_NAME
+        expr: REVIEWER_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: REVIEW_ID
+        expr: REVIEW_ID
+        data_type: VARCHAR(32)
+        access_modifier: public_access
+      - name: REVIEW_SENTIMENT
+        description: Review sentiment
+        expr: REVIEW_SENTIMENT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - positive
+          - negative
+          - neutral
+      - name: REVIEW_TEXT
+        expr: REVIEW_TEXT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    metrics:
+      - name: NEGATIVE_REVIEWS
+        expr: COUNT_IF(REVIEW_SENTIMENT = 'negative')
+        access_modifier: public_access
+      - name: NEUTRAL_REVIEWS
+        expr: COUNT_IF(REVIEW_SENTIMENT = 'neutral')
+        access_modifier: public_access
+      - name: POSITIVE_REVIEWS
+        expr: COUNT_IF(REVIEW_SENTIMENT = 'positive')
+        access_modifier: public_access
+      - name: TOTAL_REVIEWS
+        description: Total number of reviews
+        expr: COUNT(REVIEW_ID)
+        access_modifier: public_access
+    time_dimensions:
+      - name: REVIEW_DATE
+        expr: REVIEW_DATE
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: MART_FULLMOON_REVIEWS
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: MART_FULLMOON_REVIEWS
+    primary_key:
+      columns:
+        - REVIEW_ID
+    dimensions:
+      - name: IS_FULL_MOON
+        description: Whether the review was written the day after a full moon
+        expr: IS_FULL_MOON
+        data_type: VARCHAR(13)
+        access_modifier: public_access
+        sample_values:
+          - full moon
+          - not full moon
+      - name: LISTING_ID
+        expr: LISTING_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: REVIEWER_NAME
+        expr: REVIEWER_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: REVIEW_ID
+        expr: REVIEW_ID
+        data_type: VARCHAR(32)
+        access_modifier: public_access
+      - name: REVIEW_SENTIMENT
+        description: Review sentiment
+        expr: REVIEW_SENTIMENT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - positive
+          - negative
+          - neutral
+      - name: REVIEW_TEXT
+        expr: REVIEW_TEXT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    metrics:
+      - name: FULLMOON_TABLE_REVIEWS
+        description: Number of reviews in the full moon mart
+        expr: COUNT(REVIEW_ID)
+        access_modifier: public_access
+      - name: FULL_MOON_REVIEWS
+        expr: COUNT_IF(IS_FULL_MOON = 'full moon')
+        access_modifier: public_access
+    time_dimensions:
+      - name: REVIEW_DATE
+        expr: REVIEW_DATE
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: SCD_RAW_HOSTS
+    description: dbt snapshot (SCD type 2) history; one row per version. Current row has DBT_VALID_TO IS NULL.
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: SCD_RAW_HOSTS
+    primary_key:
+      columns:
+        - DBT_SCD_ID
+    dimensions:
+      - name: DBT_SCD_ID
+        expr: DBT_SCD_ID
+        data_type: VARCHAR(32)
+        access_modifier: public_access
+      - name: ID
+        expr: ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: IS_SUPERHOST
+        expr: IS_SUPERHOST
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: NAME
+        expr: NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    time_dimensions:
+      - name: CREATED_AT
+        expr: CREATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_UPDATED_AT
+        expr: DBT_UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_VALID_FROM
+        expr: DBT_VALID_FROM
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_VALID_TO
+        expr: DBT_VALID_TO
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: UPDATED_AT
+        expr: UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: SCD_RAW_LISTINGS
+    description: dbt snapshot (SCD type 2) history; one row per version. Current row has DBT_VALID_TO IS NULL.
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: SCD_RAW_LISTINGS
+    primary_key:
+      columns:
+        - DBT_SCD_ID
+    dimensions:
+      - name: DBT_SCD_ID
+        expr: DBT_SCD_ID
+        data_type: VARCHAR(32)
+        access_modifier: public_access
+      - name: HOST_ID
+        expr: HOST_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: ID
+        expr: ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: LISTING_URL
+        expr: LISTING_URL
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: MINIMUM_NIGHTS
+        expr: MINIMUM_NIGHTS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: NAME
+        expr: NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: PRICE
+        expr: PRICE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: ROOM_TYPE
+        expr: ROOM_TYPE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+    time_dimensions:
+      - name: CREATED_AT
+        expr: CREATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_UPDATED_AT
+        expr: DBT_UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_VALID_FROM
+        expr: DBT_VALID_FROM
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: DBT_VALID_TO
+        expr: DBT_VALID_TO
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+      - name: UPDATED_AT
+        expr: UPDATED_AT
+        data_type: TIMESTAMP_NTZ(9)
+        access_modifier: public_access
+  - name: SEED_FULL_MOON_DATES
+    base_table:
+      database: AIRBNB
+      schema: DEV
+      table: SEED_FULL_MOON_DATES
+    time_dimensions:
+      - name: FULL_MOON_DATE
+        expr: FULL_MOON_DATE
+        data_type: DATE
+        access_modifier: public_access
+relationships:
+  - name: LISTINGS_TO_HOSTS
+    left_table: DIM_LISTINGS_CLEANSED
+    right_table: DIM_HOSTS_CLEANSED
+    relationship_columns:
+      - left_column: HOST_ID
+        right_column: HOST_ID
+    relationship_type: many_to_one
+    join_type: left_outer
+  - name: REVIEWS_TO_LISTINGS
+    left_table: FCT_REVIEWS
+    right_table: DIM_LISTINGS_CLEANSED
+    relationship_columns:
+      - left_column: LISTING_ID
+        right_column: LISTING_ID
+    relationship_type: many_to_one
+    join_type: left_outer
+  - name: REVIEWS_TO_LISTINGS_W_HOSTS
+    left_table: FCT_REVIEWS
+    right_table: DIM_LISTINGS_W_HOSTS
+    relationship_columns:
+      - left_column: LISTING_ID
+        right_column: LISTING_ID
+    relationship_type: many_to_one
+    join_type: left_outer
+  - name: FULLMOON_TO_LISTINGS
+    left_table: MART_FULLMOON_REVIEWS
+    right_table: DIM_LISTINGS_CLEANSED
+    relationship_columns:
+      - left_column: LISTING_ID
+        right_column: LISTING_ID
+    relationship_type: many_to_one
+    join_type: left_outer
+verified_queries:
+  - name: REVIEWS_BY_SENTIMENT_AND_FULL_MOON
+    sql: "SELECT IS_FULL_MOON, REVIEW_SENTIMENT, COUNT(*) AS reviews FROM mart_fullmoon_reviews GROUP BY IS_FULL_MOON, REVIEW_SENTIMENT ORDER BY IS_FULL_MOON, REVIEW_SENTIMENT"
+    question: "How many reviews are there by sentiment, split by full moon versus non-full moon?"
+    verified_at: 1796567062
+    verified_by: Semantic Model Generator
+    use_as_onboarding_question: false
