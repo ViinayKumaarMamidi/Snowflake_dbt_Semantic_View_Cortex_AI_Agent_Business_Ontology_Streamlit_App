@@ -1,0 +1,426 @@
+{
+ "entities": [
+  {
+   "id": "Review",
+   "label": "Review",
+   "table": "FCT_REVIEWS",
+   "kind": "Fact / Event",
+   "rows": "409,698",
+   "key": "REVIEW_ID",
+   "def": "A guest's written review of a listing, with an AI-derived sentiment.",
+   "synonyms": [
+    "guest review",
+    "feedback",
+    "rating comment"
+   ],
+   "attrs": [
+    [
+     "reviewId",
+     "REVIEW_ID",
+     "string",
+     "Unique review identifier"
+    ],
+    [
+     "reviewDate",
+     "REVIEW_DATE",
+     "dateTime",
+     "When the review was written (2009-06-20 to 2026-12-05)"
+    ],
+    [
+     "reviewerName",
+     "REVIEWER_NAME",
+     "string",
+     "Guest first name"
+    ],
+    [
+     "reviewText",
+     "REVIEW_TEXT",
+     "string",
+     "Free-text review comments"
+    ],
+    [
+     "hasSentiment",
+     "REVIEW_SENTIMENT",
+     "Sentiment",
+     "positive / neutral / negative"
+    ]
+   ]
+  },
+  {
+   "id": "FullMoonReview",
+   "label": "Full Moon Review",
+   "table": "MART_FULLMOON_REVIEWS",
+   "kind": "Fact / Event (enriched)",
+   "rows": "409,698",
+   "key": "REVIEW_ID",
+   "parent": "Review",
+   "def": "A Review enriched with whether it was written the day after a full moon.",
+   "synonyms": [
+    "moon-phase review"
+   ],
+   "attrs": [
+    [
+     "hasMoonPhase",
+     "IS_FULL_MOON",
+     "MoonPhase",
+     "'full moon' / 'not full moon'"
+    ]
+   ]
+  },
+  {
+   "id": "Listing",
+   "label": "Listing",
+   "table": "DIM_LISTINGS_CLEANSED",
+   "kind": "Master entity",
+   "rows": "17,499",
+   "key": "LISTING_ID",
+   "def": "A property offered for rent on Airbnb (Berlin dataset), cleansed of invalid values.",
+   "synonyms": [
+    "property",
+    "rental",
+    "accommodation",
+    "unit"
+   ],
+   "attrs": [
+    [
+     "listingId",
+     "LISTING_ID",
+     "integer",
+     "Unique listing identifier"
+    ],
+    [
+     "listingName",
+     "LISTING_NAME",
+     "string",
+     "Listing title"
+    ],
+    [
+     "hasRoomType",
+     "ROOM_TYPE",
+     "RoomType",
+     "Entire home/apt, Private room, Shared room, Hotel room"
+    ],
+    [
+     "minimumNights",
+     "MINIMUM_NIGHTS",
+     "integer",
+     "Minimum stay, 1 to 1,124 nights"
+    ],
+    [
+     "price",
+     "PRICE",
+     "decimal",
+     "Nightly price in USD, 0 to 8,000"
+    ],
+    [
+     "createdAt",
+     "CREATED_AT",
+     "dateTime",
+     "Record creation time"
+    ],
+    [
+     "updatedAt",
+     "UPDATED_AT",
+     "dateTime",
+     "Last update time"
+    ]
+   ]
+  },
+  {
+   "id": "Host",
+   "label": "Host",
+   "table": "DIM_HOSTS_CLEANSED",
+   "kind": "Master entity",
+   "rows": "14,111",
+   "key": "HOST_ID",
+   "def": "A person or company that offers one or more listings.",
+   "synonyms": [
+    "owner",
+    "landlord",
+    "provider"
+   ],
+   "attrs": [
+    [
+     "hostId",
+     "HOST_ID",
+     "integer",
+     "Unique host identifier"
+    ],
+    [
+     "hostName",
+     "HOST_NAME",
+     "string",
+     "Host display name"
+    ],
+    [
+     "isSuperhost",
+     "IS_SUPERHOST",
+     "boolean",
+     "'t' = Superhost, 'f' = regular host"
+    ]
+   ]
+  },
+  {
+   "id": "ListingWithHost",
+   "label": "Listing with Host",
+   "table": "DIM_LISTINGS_W_HOSTS",
+   "kind": "Denormalised view",
+   "rows": "17,499",
+   "key": "LISTING_ID",
+   "parent": "Listing",
+   "def": "A Listing pre-joined with its Host's name and Superhost status, for fast reporting.",
+   "synonyms": [
+    "listing-host profile"
+   ],
+   "attrs": [
+    [
+     "hostIsSuperhost",
+     "HOST_IS_SUPERHOST",
+     "boolean",
+     "Superhost flag of the owning host"
+    ]
+   ]
+  },
+  {
+   "id": "ListingVersion",
+   "label": "Listing History",
+   "table": "SCD_RAW_LISTINGS",
+   "kind": "History (SCD Type 2)",
+   "rows": "17,500 (17,499 current)",
+   "key": "DBT_SCD_ID",
+   "def": "One historical version of a listing, captured by a dbt snapshot.",
+   "synonyms": [
+    "listing snapshot",
+    "listing version"
+   ],
+   "attrs": [
+    [
+     "listingUrl",
+     "LISTING_URL",
+     "string",
+     "Public Airbnb URL"
+    ],
+    [
+     "validFrom",
+     "DBT_VALID_FROM",
+     "dateTime",
+     "Version valid from"
+    ],
+    [
+     "validTo",
+     "DBT_VALID_TO",
+     "dateTime",
+     "Version valid to (NULL = current)"
+    ]
+   ]
+  },
+  {
+   "id": "HostVersion",
+   "label": "Host History",
+   "table": "SCD_RAW_HOSTS",
+   "kind": "History (SCD Type 2)",
+   "rows": "14,112 (14,111 current)",
+   "key": "DBT_SCD_ID",
+   "def": "One historical version of a host, captured by a dbt snapshot.",
+   "synonyms": [
+    "host snapshot",
+    "host version"
+   ],
+   "attrs": [
+    [
+     "validFrom",
+     "DBT_VALID_FROM",
+     "dateTime",
+     "Version valid from"
+    ],
+    [
+     "validTo",
+     "DBT_VALID_TO",
+     "dateTime",
+     "Version valid to (NULL = current)"
+    ]
+   ]
+  },
+  {
+   "id": "FullMoonDate",
+   "label": "Full Moon Date",
+   "table": "SEED_FULL_MOON_DATES",
+   "kind": "Reference data",
+   "rows": "272",
+   "key": "FULL_MOON_DATE",
+   "def": "A calendar date on which a full moon occurred.",
+   "synonyms": [
+    "lunar calendar"
+   ],
+   "attrs": [
+    [
+     "fullMoonDate",
+     "FULL_MOON_DATE",
+     "date",
+     "Date of the full moon"
+    ]
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "name": "isReviewOf",
+   "source": "Review",
+   "target": "Listing",
+   "cardinality": "many-to-one",
+   "key": "LISTING_ID",
+   "meaning": "A review is written about exactly one listing",
+   "in_semantic_view": true
+  },
+  {
+   "name": "isHostedBy",
+   "source": "Listing",
+   "target": "Host",
+   "cardinality": "many-to-one",
+   "key": "HOST_ID",
+   "meaning": "A listing is offered by exactly one host",
+   "in_semantic_view": true
+  },
+  {
+   "name": "isVersionOfListing",
+   "source": "ListingVersion",
+   "target": "Listing",
+   "cardinality": "many-to-one",
+   "key": "ID = LISTING_ID",
+   "meaning": "A history row is a version of a listing",
+   "in_semantic_view": false
+  },
+  {
+   "name": "isVersionOfHost",
+   "source": "HostVersion",
+   "target": "Host",
+   "cardinality": "many-to-one",
+   "key": "ID = HOST_ID",
+   "meaning": "A history row is a version of a host",
+   "in_semantic_view": false
+  },
+  {
+   "name": "occursAfterFullMoon",
+   "source": "FullMoonReview",
+   "target": "FullMoonDate",
+   "cardinality": "many-to-one",
+   "key": "REVIEW_DATE = FULL_MOON_DATE + 1 day",
+   "meaning": "Derives the moon-phase flag (logical, not a join in the view)",
+   "in_semantic_view": false
+  }
+ ],
+ "value_sets": {
+  "Sentiment": {
+   "meaning": "Review sentiment",
+   "values": [
+    "positive",
+    "neutral",
+    "negative"
+   ]
+  },
+  "RoomType": {
+   "meaning": "Type of accommodation",
+   "values": [
+    "Entire home/apt",
+    "Private room",
+    "Shared room",
+    "Hotel room"
+   ]
+  },
+  "MoonPhase": {
+   "meaning": "Moon phase on the day before the review",
+   "values": [
+    "full moon",
+    "not full moon"
+   ]
+  }
+ },
+ "metrics": [
+  {
+   "metric": "Total Reviews",
+   "entity": "Review",
+   "formula": "COUNT(REVIEW_ID)",
+   "definition": "Number of reviews",
+   "current_value": "409,698"
+  },
+  {
+   "metric": "Positive Reviews",
+   "entity": "Review",
+   "formula": "COUNT_IF(REVIEW_SENTIMENT = 'positive')",
+   "definition": "Reviews with positive sentiment",
+   "current_value": "232,555"
+  },
+  {
+   "metric": "Neutral Reviews",
+   "entity": "Review",
+   "formula": "COUNT_IF(REVIEW_SENTIMENT = 'neutral')",
+   "definition": "Reviews with neutral sentiment",
+   "current_value": "147,255"
+  },
+  {
+   "metric": "Negative Reviews",
+   "entity": "Review",
+   "formula": "COUNT_IF(REVIEW_SENTIMENT = 'negative')",
+   "definition": "Reviews with negative sentiment",
+   "current_value": "29,888"
+  },
+  {
+   "metric": "Full Moon Table Reviews",
+   "entity": "FullMoonReview",
+   "formula": "COUNT(REVIEW_ID)",
+   "definition": "Reviews in the moon-phase mart",
+   "current_value": "409,698"
+  },
+  {
+   "metric": "Full Moon Reviews",
+   "entity": "FullMoonReview",
+   "formula": "COUNT_IF(IS_FULL_MOON = 'full moon')",
+   "definition": "Reviews written the day after a full moon",
+   "current_value": "13,850"
+  },
+  {
+   "metric": "Listing Count",
+   "entity": "Listing",
+   "formula": "COUNT(DISTINCT LISTING_ID)",
+   "definition": "Number of distinct listings",
+   "current_value": "17,499"
+  },
+  {
+   "metric": "Average Price",
+   "entity": "Listing",
+   "formula": "AVG(PRICE)",
+   "definition": "Average nightly price",
+   "current_value": "varies by room type ($45.53 to $188.18)"
+  },
+  {
+   "metric": "Total Price",
+   "entity": "Listing",
+   "formula": "SUM(PRICE)",
+   "definition": "Sum of nightly prices (supply value)",
+   "current_value": "-"
+  },
+  {
+   "metric": "Host Count",
+   "entity": "Host",
+   "formula": "COUNT(DISTINCT HOST_ID)",
+   "definition": "Number of distinct hosts",
+   "current_value": "14,111"
+  },
+  {
+   "metric": "Superhost Count",
+   "entity": "Host",
+   "formula": "COUNT(DISTINCT CASE WHEN IS_SUPERHOST = 't' THEN HOST_ID END)",
+   "definition": "Hosts with Superhost status",
+   "current_value": "1,920 (13.6%)"
+  }
+ ],
+ "rules": [
+  "Price is a nightly rate in USD; listings with price 0 exist and should be reviewed before averaging.",
+  "Superhost flag is stored as 't' / 'f' and should be presented as Yes / No.",
+  "History tables (SCD Type 2): the current version of a record has DBT_VALID_TO IS NULL.",
+  "History tables must not be joined to reviews for counting; they hold one row per version and would double-count.",
+  "A 'full moon' review is one written on the day after a full-moon date.",
+  "Every review references an existing listing and every listing references an existing host (0 orphans verified).",
+  "Review sentiment is derived from review text; values are positive, neutral, negative."
+ ]
+}

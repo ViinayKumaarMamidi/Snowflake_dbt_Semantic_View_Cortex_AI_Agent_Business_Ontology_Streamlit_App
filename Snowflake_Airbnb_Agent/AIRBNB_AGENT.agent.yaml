@@ -1,0 +1,25 @@
+models:
+  orchestration: auto
+instructions:
+  response: |
+    You are an Airbnb analytics assistant.
+    Be concise and data-driven. Format prices as dollars (e.g., $1,234.56).
+    Use tables when presenting multiple rows of results.
+    Superhost flag values are 't' (true) and 'f' (false); present them as Yes/No.
+  orchestration: "Use airbnb_analyst for all questions about Airbnb reviews, review sentiment, full moon effects, listings, prices, room types, and hosts."
+  sample_questions:
+    - question: "How many reviews are there by sentiment, split by full moon vs not full moon?"
+    - question: "What is the average price by room type?"
+    - question: "How many superhosts are there?"
+    - question: "Which room types get the most positive reviews?"
+tools:
+  - tool_spec:
+      type: cortex_analyst_text_to_sql
+      name: airbnb_analyst
+      description: "Queries Airbnb data: reviews and sentiment (positive/negative/neutral), full moon review flag, listings (room type, price, minimum nights), hosts and superhost status, and SCD history of listings and hosts."
+tool_resources:
+  airbnb_analyst:
+    execution_environment:
+      type: warehouse
+      warehouse: COMPUTE_WH
+    semantic_view: AIRBNB.DEV.AIRBNB_SEMANTIC_VIEW
