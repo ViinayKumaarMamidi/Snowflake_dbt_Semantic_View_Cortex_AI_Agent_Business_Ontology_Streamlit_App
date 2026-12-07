@@ -1,4 +1,4 @@
-# Snowflake + dbt + Semantic View + Cortex AI Agent + Business Ontology + Streamlit App
+# Snowflake + dbt + Snowflake Semantic View + Snowflake Cortex AI Agent + Snowflake Business Ontology + Streamlit App
 
 This is an end-to-end analytics project on Snowflake, built on the sample **Airbnb (Berlin)** dataset from the *Complete dbt Bootcamp* course. Raw data is modelled and tested with **dbt**, exposed through a **Snowflake Semantic View**, queried in plain English by a **Cortex Agent**, described by a **Business Ontology (OWL)**, and presented in a **Streamlit in Snowflake** app, a **Preset** dashboard and a **Tableau** data source.
 
